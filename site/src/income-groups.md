@@ -3,9 +3,10 @@ title: Income groups
 toc: false
 ---
 
-# Income groups · Q4
-
-How do the indicators compare across World Bank income groups, by year? Each indicator is rolled up with the rule declared in the pipeline config, so the group figure is meaningful and not just an average of averages.
+<div class="page-head">
+  <h1><span class="q">Q4</span>Income groups</h1>
+  <p>How do the indicators compare across World Bank income groups, year by year? Each indicator is combined with the rule declared in the pipeline config, so a group figure is never a plain average of averages.</p>
+</div>
 
 ```js
 import {rows, fmt, GROUP_COLOR, indicatorOptions} from "./components/util.js";
@@ -14,7 +15,8 @@ const indicators = rows(await FileAttachment("data/wb/indicators.parquet").parqu
 ```
 
 ```js
-const indicator = view(Inputs.select(indicatorOptions(indicators), {label: "Indicator"}));
+const indicatorInput = Inputs.select(indicatorOptions(indicators), {label: "Indicator"});
+const indicator = Generators.input(indicatorInput);
 ```
 
 ```js
@@ -30,7 +32,9 @@ const incomplete = data.filter((d) => !d.is_complete);
 const membership = d3.rollups(data, (v) => v[0].countries, (d) => d.income_group_name);
 ```
 
-<p class="muted">${ind.indicator_name} · ${ind.unit} · aggregation: <b>${METHOD[ind.aggregation_method]}</b></p>
+<div class="controls">${indicatorInput}</div>
+
+<p class="chart-caption">${ind.indicator_name}, ${ind.unit}. Aggregation: ${METHOD[ind.aggregation_method]}.</p>
 
 ```js
 display(resize((width) => Plot.plot({
@@ -58,7 +62,7 @@ display(resize((width) => Plot.plot({
 ```js
 display(incomplete.length
   ? html`<div class="warning" label="Partial groups">${incomplete.length} group-years are missing at least one country's inputs; their figure covers only the contributing countries (see <i>Coverage</i> in the tooltip and table).</div>`
-  : html`<div class="tip">Every country contributes to every group-year for this indicator.</div>`);
+  : html`<div class="tip" label="Full coverage">Every country contributes to every group-year for this indicator.</div>`);
 ```
 
 <div class="grid grid-cols-3">
@@ -69,9 +73,9 @@ ${membership.map(([g, c]) => html`<div class="card"><h2>${g}</h2><span class="mu
 display(Inputs.table(data, {
   columns: ["income_group_name", "year", "group_value", "min_country_value", "max_country_value", "countries_contributing", "countries_in_group", "is_complete"],
   header: {income_group_name: "Income group", year: "Year", group_value: "Group value", min_country_value: "Min country", max_country_value: "Max country", countries_contributing: "Contributing", countries_in_group: "In group", is_complete: "Complete"},
-  format: {group_value: fmt, min_country_value: fmt, max_country_value: fmt, year: (d) => d},
+  format: {group_value: fmt, min_country_value: fmt, max_country_value: fmt, year: (d) => d, is_complete: (d) => (d ? "Yes" : "No")},
   select: false
 }));
 ```
 
-<div class="note">Income group is the World Bank's <b>current</b> classification, applied to every year (the API endpoint exposes no history). See the README's trade-offs section.</div>
+<div class="note" label="Classification">Income group is the World Bank's <b>current</b> classification, applied to every year (the API endpoint exposes no history). See the README's trade-offs section.</div>

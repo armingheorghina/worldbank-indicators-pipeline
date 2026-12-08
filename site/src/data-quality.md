@@ -2,9 +2,10 @@
 title: Data quality & lineage
 ---
 
-# Data quality & lineage · Q1
-
-Which country-indicator-year combinations are missing or incomplete? Can every number be traced back to the API response it came from? And did the quality checks pass?
+<div class="page-head">
+  <h1><span class="q">Q1</span>Data quality and lineage</h1>
+  <p>Which country, indicator and year combinations are missing or incomplete? Can every number be traced back to the API response it came from? Did the quality checks pass?</p>
+</div>
 
 ```js
 import {rows, fmt, STATUS_LABEL} from "./components/util.js";
@@ -17,6 +18,7 @@ const dq = rows(await FileAttachment("data/wb/dq_results.parquet").parquet());
 ```
 
 ```js
+const indName = new Map(obs.map((d) => [d.indicator_code, d.indicator_name.replace(/ \(.*\)$/, "")]));
 const tests = dq.filter((d) => d.resource_type === "test");
 const passed = tests.filter((d) => d.status === "pass").length;
 const warned = tests.filter((d) => d.status === "warn").length;
@@ -24,10 +26,10 @@ const failed = tests.filter((d) => ["fail", "error"].includes(d.status)).length;
 ```
 
 <div class="grid grid-cols-4">
-  <div class="card"><h2>Completeness</h2><span class="big">${(100 * meta.reported / meta.expected).toFixed(1)}%</span><span class="muted"> ${meta.reported}/${meta.expected}</span></div>
-  <div class="card"><h2>Missing combinations</h2><span class="big">${missing.length}</span></div>
-  <div class="card"><h2>dbt tests passed</h2><span class="big">${passed}</span><span class="muted"> of ${tests.length}${warned ? ` · ${warned} warn` : ""}${failed ? ` · ${failed} failed` : ""}</span></div>
-  <div class="card"><h2>Latest run</h2><span class="big">${meta.run_status}</span><span class="muted"> ${meta.data_mode}</span></div>
+  <div class="card kpi"><dl><dt>Completeness</dt><dd>${(100 * meta.reported / meta.expected).toFixed(1)}%<small>${meta.reported} of ${meta.expected}</small></dd></dl></div>
+  <div class="card kpi"><dl><dt>Missing combinations</dt><dd>${missing.length}</dd></dl></div>
+  <div class="card kpi"><dl><dt>dbt tests passed</dt><dd>${passed}<small>of ${tests.length}${warned ? `, ${warned} warn` : ""}${failed ? `, ${failed} failed` : ""}</small></dd></dl></div>
+  <div class="card kpi"><dl><dt>Latest ingestion run</dt><dd>${meta.run_status[0].toUpperCase() + meta.run_status.slice(1)}<small>${meta.data_mode === "live" ? "live API" : "recorded responses"}</small></dd></dl></div>
 </div>
 
 ## Completeness by country and indicator
@@ -43,11 +45,11 @@ display(resize((width) => Plot.plot({
   color: {type: "linear", domain: [0, 100], range: ["#efefef", "#1b64be"], legend: true, label: "% of years reported"},
   marks: [
     Plot.cell(completeness, {
-      x: "indicator_short_name", y: "country_name", fill: "completeness_pct", rx: 4, inset: 1,
+      x: (d) => indName.get(d.indicator_code), y: "country_name", fill: "completeness_pct", rx: 4, inset: 1,
       channels: {Reported: (d) => `${d.years_reported}/${d.years_expected}`, "Missing years": (d) => d.missing_years ?? "none"},
       tip: true
     }),
-    Plot.text(completeness, {x: "indicator_short_name", y: "country_name", text: (d) => `${d.completeness_pct}%`, fill: (d) => (d.completeness_pct > 60 ? "white" : "black"), fontSize: 11})
+    Plot.text(completeness, {x: (d) => indName.get(d.indicator_code), y: "country_name", text: (d) => `${d.completeness_pct}%`, fill: (d) => (d.completeness_pct > 60 ? "white" : "black"), fontSize: 11})
   ]
 })));
 ```
@@ -70,9 +72,13 @@ display(missing.length
 Pick a data point to see exactly where it came from. Every value in the warehouse keeps the API request, the stored raw response (sha256), and the JSON path of the element inside it.
 
 ```js
-const lineageCountry = view(Inputs.select(new Map(d3.sort(d3.groups(obs, (d) => d.country_name), ([a]) => a).map(([n, v]) => [n, v[0].country_iso3])), {label: "Country"}));
-const lineageIndicator = view(Inputs.select(new Map(d3.groups(obs, (d) => d.indicator_name).map(([n, v]) => [n, v[0].indicator_code])), {label: "Indicator"}));
-const lineageYear = view(Inputs.range(d3.extent(obs, (d) => d.year), {label: "Year", step: 1, value: meta.last_year}));
+const countryInput = Inputs.select(new Map(d3.sort(d3.groups(obs, (d) => d.country_name), ([a]) => a).map(([n, v]) => [n, v[0].country_iso3])), {label: "Country"});
+const indicatorInput = Inputs.select(new Map(d3.groups(obs, (d) => d.indicator_name).map(([n, v]) => [n, v[0].indicator_code])), {label: "Indicator"});
+const yearInput = Inputs.select(d3.range(meta.first_year, meta.last_year + 1).reverse(), {label: "Year", format: String});
+const lineageCountry = Generators.input(countryInput);
+const lineageIndicator = Generators.input(indicatorInput);
+const lineageYear = Generators.input(yearInput);
+display(html`<div class="controls">${countryInput}${indicatorInput}${yearInput}</div>`);
 ```
 
 ```js
@@ -127,9 +133,11 @@ display(Inputs.table(runs, {
 <div class="note"><b>New raw payloads = 0</b> on a re-run means the source was unchanged: raw responses are content-addressed, so nothing is duplicated.</div>
 
 <style>
-.big { font-size: 2rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-.card h2 { color: var(--theme-foreground-muted); }
-.lineage .value { font-size: 2.2rem; font-weight: 700; }
+.lineage .value { font-size: 28px; font-weight: 600; }
+.lineage dl { font-size: 13.5px; }
+.lineage code { font-size: 12.5px; }
+.controls form:nth-child(1) select, .controls form:nth-child(2) select { min-width: 200px; }
+.controls form:nth-child(3) select { min-width: 90px; }
 .lineage dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.35rem 1rem; margin-top: 1rem; }
 .lineage dt { color: var(--theme-foreground-muted); }
 .lineage dd { margin: 0; word-break: break-all; }

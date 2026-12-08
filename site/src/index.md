@@ -5,41 +5,36 @@ toc: false
 
 ```js
 import {rows, fmt} from "./components/util.js";
-
-```
-
-```js
 const meta = rows(await FileAttachment("data/wb/meta.parquet").parquet())[0];
 const obs = rows(await FileAttachment("data/wb/observations.parquet").parquet());
 const countries = rows(await FileAttachment("data/wb/countries.parquet").parquet());
 const indicators = rows(await FileAttachment("data/wb/indicators.parquet").parquet());
-```
-
-<div class="hero">
-  <h1>Country indicators, ${meta.first_year}–${meta.last_year}</h1>
-  <p>Population, GDP, GDP per capita and life expectancy for ${meta.countries} countries from the World Bank API, modelled by a traceable, idempotent pipeline.</p>
-</div>
-
-```js
+const nTests = rows(await FileAttachment("data/wb/dq_results.parquet").parquet()).filter((d) => d.resource_type === "test").length;
 const live = meta.data_mode === "live";
-display(html`<div class="${live ? "tip" : "warning"}" label="${live ? "Data provenance" : "Built from recorded responses"}">
-  ${live
-    ? html`Built from a <b>live</b> World Bank API pull during this site's deployment.`
-    : html`The World Bank API was unavailable when this site was built, so it was rebuilt from the <b>recorded API responses</b> committed in the repository.`}
-  Ingestion run <code>${meta.run_id}</code> (${meta.run_status}) · source last updated <b>${new Date(meta.source_last_updated).toISOString().slice(0, 10)}</b> · site built ${new Date(meta.built_at).toISOString().slice(0, 16).replace("T", " ")} UTC.
-</div>`);
+const day = (d) => new Date(d).toISOString().slice(0, 10);
 ```
 
-<div class="grid grid-cols-4">
-  <div class="card"><h2>Countries</h2><span class="big">${meta.countries}</span></div>
-  <div class="card"><h2>Indicators</h2><span class="big">${meta.indicators}</span></div>
-  <div class="card"><h2>Years</h2><span class="big">${meta.years}</span><span class="muted"> ${meta.first_year}–${meta.last_year}</span></div>
-  <div class="card"><h2>Observations reported</h2><span class="big">${(100 * meta.reported / meta.expected).toFixed(1)}%</span><span class="muted"> ${meta.reported} of ${meta.expected}</span></div>
-</div>
+<header class="masthead">
+  <p class="kicker">World Bank Open Data, yearly indicators</p>
+  <h1>Country indicators, ${meta.first_year} to ${meta.last_year}</h1>
+  <p>Population, GDP, GDP per capita and life expectancy for ${meta.countries} countries. Each value on this site came through a tested, idempotent pipeline and can be traced to the API response it came from.</p>
+  <dl class="facts">
+    <div><dt>Countries</dt><dd>${meta.countries}</dd></div>
+    <div><dt>Indicators</dt><dd>${meta.indicators}</dd></div>
+    <div><dt>Years</dt><dd>${meta.years}<small>${meta.first_year}–${meta.last_year}</small></dd></div>
+    <div><dt>Values reported</dt><dd>${(100 * meta.reported / meta.expected).toFixed(0)}%<small>${meta.reported} of ${meta.expected}</small></dd></div>
+  </dl>
+  <div class="release">
+    <span class="status ${live ? "" : "replay"}">${live ? "Live API pull" : "Recorded responses (API unavailable)"}, run ${meta.run_status}</span>
+    <span>Run <code>${meta.run_id}</code></span>
+    <span>Source updated <b>${day(meta.source_last_updated)}</b></span>
+    <span>Site built <b>${new Date(meta.built_at).toISOString().slice(0, 16).replace("T", " ")} UTC</b></span>
+  </div>
+</header>
 
-## At a glance: latest reported values
+## Latest reported values
 
-Each country's most recent reported value per indicator (the year is shown when it lags). Select a row's country to open its profile.
+The most recent value each country reports for each indicator. If a value is older than ${meta.last_year}, its year is shown in brackets. Select a country to open its profile.
 
 ```js
 const latestBy = d3.rollup(
@@ -48,7 +43,6 @@ const latestBy = d3.rollup(
   (d) => d.country_iso3,
   (d) => d.indicator_short_name
 );
-const lastYear = meta.last_year;
 const glance = countries.map((c) => {
   const row = {Country: c.country_name, iso3: c.country_iso3, "Income group": c.income_group_name};
   for (const ind of indicators) {
@@ -57,48 +51,42 @@ const glance = countries.map((c) => {
   }
   return row;
 });
-const cell = (x) => (x == null ? "–" : x.y === lastYear ? fmt(x.v) : html`${fmt(x.v)} <span class="muted">(${x.y})</span>`);
+const cell = (x) => (x == null ? "–" : x.y === meta.last_year ? fmt(x.v) : html`${fmt(x.v)} <span class="muted">(${x.y})</span>`);
+const indCols = indicators.map((d) => d.indicator_name);
 display(Inputs.table(glance, {
-  columns: ["Country", "Income group", ...indicators.map((d) => d.indicator_name)],
+  columns: ["Country", "Income group", ...indCols],
   format: {
     Country: (name, i, data) => html`<a href="./countries/${data[i].iso3}">${name}</a>`,
-    ...Object.fromEntries(indicators.map((d) => [d.indicator_name, cell]))
+    ...Object.fromEntries(indCols.map((c) => [c, cell]))
   },
+  align: Object.fromEntries(indCols.map((c) => [c, "right"])),
+  width: {Country: 150, "Income group": 170},
   sort: "Country",
   rows: 12,
   select: false
 }));
 ```
 
-## Explore
+## Analytics questions
 
-<div class="grid grid-cols-3">
-  <a class="card link" href="./trends"><h2>Trends by country</h2><p>Each indicator over time, one panel per country; switch between independent, shared and indexed scales.</p></a>
-  <a class="card link" href="./latest"><h2>Latest comparison · Q3</h2><p>How the countries rank at their latest reported year, and at the latest year all of them report.</p></a>
-  <a class="card link" href="./income-groups"><h2>Income groups · Q4</h2><p>Indicators aggregated by World Bank income group and year, using the right rule for each indicator.</p></a>
-  <a class="card link" href="./yoy"><h2>Year-over-year · Q2</h2><p>% change versus the previous calendar year, with missing and zero prior values handled explicitly.</p></a>
-  <a class="card link" href="./data-quality"><h2>Data quality & lineage · Q1</h2><p>Completeness, missing combinations, dbt test results, run log, and a per-value lineage explorer.</p></a>
-  <a class="card link" href="https://github.com/armingheorghina/worldbank-indicators-pipeline#readme"><h2>How it's built ↗</h2><p>README: architecture, data model, decisions, production design.</p></a>
-</div>
+<nav class="explore">
+  <a href="./data-quality"><h3><span class="q">Q1</span>Data quality and lineage</h3><p>Which country, indicator and year combinations are missing, why, and where each value came from.</p></a>
+  <a href="./yoy"><h3><span class="q">Q2</span>Year-over-year change</h3><p>Percentage change from the previous calendar year. Missing or zero prior years are flagged, not computed.</p></a>
+  <a href="./latest"><h3><span class="q">Q3</span>Latest comparison</h3><p>Countries ranked at their latest reported year, and at the latest year every country reports.</p></a>
+  <a href="./income-groups"><h3><span class="q">Q4</span>Income groups</h3><p>Indicators by World Bank income group and year. Each indicator uses its own aggregation rule.</p></a>
+  <a href="./trends"><h3>Trends by country</h3><p>Every indicator over time, with one panel for each country and independent, shared or indexed scales.</p></a>
+  <a href="https://github.com/armingheorghina/worldbank-indicators-pipeline#readme"><h3>Architecture and decisions ↗</h3><p>The README covers the data model, quality gates, trade-offs and production design.</p></a>
+</nav>
 
 ## How this site is built
 
 <div class="flow">
-  <span>World Bank API</span><b>→</b><span><code>wbp run</code><br/>ingest → dbt build + tests</span><b>→</b><span>DuckDB warehouse<br/>marts + reporting views</span><b>→</b><span>data loader<br/>→ Parquet</span><b>→</b><span>Observable Framework<br/>static site</span><b>→</b><span>GitHub Pages</span>
+  <div><b>World Bank API v2</b>Paged JSON, retried with backoff</div>
+  <div><b>Ingest</b>Raw responses stored by content hash</div>
+  <div><b>dbt build</b>Staging, marts, reports, ${nTests} tests</div>
+  <div><b>DuckDB</b>Star schema with lineage columns</div>
+  <div><b>Data loader</b>Marts exported to Parquet</div>
+  <div><b>GitHub Pages</b>Static site, charts run in the browser</div>
 </div>
 
-A GitHub Actions workflow runs the full pipeline (falling back to the recorded responses if the API is down), exports the marts to Parquet, and builds this static site. All the filtering and charting happens in your browser, so the site needs no server.
-
-<style>
-.hero { margin: 2rem 0 1rem; }
-.hero h1 { font-size: 2.4rem; max-width: none; margin: 0; }
-.hero p { color: var(--theme-foreground-muted); max-width: 46rem; font-size: 1.05rem; }
-.big { font-size: 2rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-.card h2 { color: var(--theme-foreground-muted); }
-a.card.link { text-decoration: none; color: inherit; }
-a.card.link:hover { border-color: var(--theme-foreground-focus); }
-a.card.link p { color: var(--theme-foreground-muted); margin: 0.25rem 0 0; }
-.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 1rem 0; }
-.flow span { border: 1px solid var(--theme-foreground-faintest); border-radius: 8px; padding: 0.5rem 0.75rem; font-size: 0.85rem; background: var(--theme-background-alt); }
-.flow b { color: var(--theme-foreground-muted); }
-</style>
+On every push to `main`, a GitHub Actions workflow runs the full pipeline against the live API, then builds and publishes this site. If the API is unavailable, the workflow uses the recorded responses committed in the repository, and the status in the header above says so.

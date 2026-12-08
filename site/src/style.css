@@ -1,0 +1,178 @@
+/* Site theme: a quiet, institutional "statistical release" look.
+   IBM Plex Sans throughout with tabular figures; navy ink on white; one navy masthead on the overview. */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap");
+@import url("observablehq:default.css");
+@import url("observablehq:theme-air.css");
+
+:root {
+  --ink: #16233a;
+  --ink-muted: #56627a;
+  --ink-faint: #8a94a6;
+  --rule: #d9dee6;
+  --canvas: #f3f5f8;
+  --paper: #ffffff;
+  --link: #1f5fbf;
+  --ok: #1a7f4e;
+  --warn: #a15c00;
+
+  --sans-serif: "IBM Plex Sans", -apple-system, "Segoe UI", system-ui, sans-serif;
+  --serif: var(--sans-serif);
+  --monospace: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+
+  --theme-foreground: var(--ink);
+  --theme-foreground-focus: var(--link);
+  --theme-background-a: var(--paper);
+  --theme-background-b: var(--canvas);
+  --theme-foreground-muted: var(--ink-muted);
+  --theme-foreground-faint: var(--ink-faint);
+  --theme-foreground-faintest: var(--rule);
+  --observablehq-max-width: 1480px;
+}
+
+body {
+  font: 15px/1.6 var(--sans-serif);
+  font-feature-settings: "tnum" 1;
+}
+
+/* Type scale: 30 / 20 / 16 / 15 / 13 / 12 */
+h1 { font-size: 30px; font-weight: 600; letter-spacing: -0.015em; color: var(--ink); }
+h2 { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); margin-top: 2.5rem; }
+h3 { font-size: 16px; font-weight: 600; color: var(--ink); }
+p, li { color: var(--ink); max-width: 72ch; }
+.muted { color: var(--ink-muted); }
+code { font-size: 13px; }
+
+/* Page header used on every analysis page */
+.page-head { margin: 1.5rem 0 1.25rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--rule); }
+.page-head h1 { margin: 0 0 0.4rem; display: flex; align-items: center; gap: 0.75rem; max-width: none; }
+.page-head p { margin: 0; color: var(--ink-muted); }
+.q {
+  font-size: 13px; font-weight: 600; color: var(--link); letter-spacing: 0;
+  border: 1px solid color-mix(in srgb, var(--link) 35%, white); border-radius: 4px; padding: 1px 7px;
+}
+
+/* Sidebar */
+#observablehq-sidebar { background: var(--canvas); border-right: 1px solid var(--rule); }
+#observablehq-sidebar summary, #observablehq-sidebar a { font-size: 14px; }
+#observablehq-sidebar > ol:first-child > li > a { font-weight: 600; color: var(--ink); }
+
+/* Panels: white, hairline border, small radius */
+.card {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+  box-shadow: none;
+}
+.card h2 { font-size: 14px; font-weight: 600; color: var(--ink); margin: 0; }
+.card h2 + .sub { font-size: 12.5px; color: var(--ink-muted); margin-top: 2px; }
+
+/* Controls sit in one bar above the charts */
+.controls {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; align-items: center;
+  background: var(--canvas); border: 1px solid var(--rule); border-radius: 6px;
+  padding: 0.6rem 1rem; margin: 0 0 1rem;
+}
+.controls form { margin: 0; width: auto; }
+.controls form > label { width: auto; margin-right: 0.6rem; color: var(--ink-muted); }
+.controls select { min-width: 240px; }
+form label { font-size: 13px; }
+select, input[type="text"], input[type="search"], input[type="number"] {
+  font: 14px var(--sans-serif);
+  color: var(--ink);
+  background: var(--paper) var(--theme-caret) no-repeat right 6px center;
+  border: 1px solid #c3cad6;
+  border-radius: 4px;
+  padding: 5px 30px 5px 10px;
+  appearance: none;
+  -webkit-appearance: none;
+}
+input[type="text"], input[type="search"], input[type="number"] { background-image: none; padding-right: 10px; }
+select:hover { border-color: var(--ink-faint); }
+select:focus-visible, input:focus-visible { outline: 2px solid var(--link); outline-offset: 1px; }
+input[type="radio"], input[type="checkbox"] { accent-color: var(--link); }
+
+/* Callouts: neutral panel, coloured edge carries the state, label is text */
+.note, .tip, .warning, .caution {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--ink-faint);
+  border-radius: 4px;
+  padding: 0.75rem 1rem;
+  max-width: 72ch;
+  font-size: 14px;
+}
+.note::before, .tip::before, .warning::before, .caution::before {
+  font-size: 13px; font-weight: 600; margin-bottom: 0.25rem; color: var(--ink);
+}
+.tip { border-left-color: var(--ok); }
+.warning { border-left-color: var(--warn); }
+.caution { border-left-color: #b42318; }
+
+/* Tables */
+form.inputs-3a86ea-table, .inputs-3a86ea-table { font-size: 13px; }
+table { font-variant-numeric: tabular-nums; }
+th { color: var(--ink); font-weight: 600; }
+
+/* Plot: house font, readable size, no tick marks */
+svg[class^="plot-"], div[class^="plot-"] {
+  font-family: var(--sans-serif) !important;
+  font-size: 12px !important;
+  font-variant-numeric: tabular-nums;
+}
+svg[class^="plot-"] g[aria-label$="tick"] { display: none; }
+svg[class^="plot-"] g[aria-label$="tick label"] { fill: var(--ink-muted); }
+.chart-caption { font-size: 13px; color: var(--ink-muted); margin: 0 0 0.75rem; }
+
+/* Overview masthead: the one bold element */
+.masthead {
+  background: var(--ink);
+  color: #fff;
+  border-radius: 8px;
+  padding: 2rem 2.25rem 1.5rem;
+  margin: 1.5rem 0 2rem;
+}
+.masthead .kicker { font-size: 13px; color: #b8c4d8; margin: 0 0 0.5rem; }
+.masthead h1 { color: #fff; font-size: 34px; margin: 0 0 0.5rem; max-width: none; }
+.masthead p { color: #d5dcea; margin: 0; max-width: 70ch; }
+.masthead .facts {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  margin: 1.75rem 0 0; padding-top: 1.25rem; border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+.masthead .facts div { padding-right: 1rem; }
+.masthead .facts dt { font-size: 12.5px; color: #b8c4d8; }
+.masthead .facts dd { margin: 0.15rem 0 0; font-size: 22px; font-weight: 600; color: #fff; }
+.masthead .facts dd small { font-size: 13px; font-weight: 400; color: #b8c4d8; margin-left: 0.3rem; }
+.masthead .release {
+  display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; align-items: center;
+  margin-top: 1.25rem; font-size: 13px; color: #b8c4d8;
+}
+.masthead .release code { color: #fff; font-size: 12.5px; background: rgba(255, 255, 255, 0.08); padding: 1px 6px; border-radius: 3px; }
+.masthead .release b { color: #fff; font-weight: 500; }
+.status { display: inline-flex; align-items: center; gap: 0.45rem; color: #fff; font-weight: 500; }
+.status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #3ccf8e; }
+.status.replay::before { background: #f5b14c; }
+
+/* Explore links */
+.explore { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin: 1rem 0; }
+.explore a { display: block; text-decoration: none; color: inherit; background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; }
+.explore a:hover { border-color: var(--link); text-decoration: none; }
+.explore a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.explore h3 { margin: 0 0 0.25rem; font-size: 15px; }
+.explore h3 .q { margin-right: 0.4rem; font-size: 12px; }
+.explore p { margin: 0; font-size: 13.5px; color: var(--ink-muted); }
+
+/* KPI tiles on inner pages */
+.kpi dd { font-size: 26px; font-weight: 600; margin: 0.25rem 0 0; }
+.kpi dd small { font-size: 13px; font-weight: 400; color: var(--ink-muted); margin-left: 0.3rem; }
+.kpi dt { font-size: 13px; color: var(--ink-muted); }
+.kpi dl { margin: 0; }
+
+/* Pipeline flow */
+.flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 0; margin: 1rem 0; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; max-width: 100%; }
+.flow > div { flex: 1 1 140px; padding: 0.75rem 1rem; border-right: 1px solid var(--rule); background: var(--paper); font-size: 13px; color: var(--ink-muted); }
+.flow > div:last-child { border-right: 0; }
+.flow > div b { display: block; color: var(--ink); font-weight: 600; font-size: 13.5px; }
+
+#observablehq-footer { font-size: 12.5px; color: var(--ink-muted); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

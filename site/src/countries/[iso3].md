@@ -12,9 +12,10 @@ const yoy = rows(await FileAttachment("../data/wb/yoy.parquet").parquet()).filte
 const latest = rows(await FileAttachment("../data/wb/latest.parquet").parquet()).filter((d) => d.country_iso3 === iso3);
 ```
 
-# ${country.country_name}
-
-<p class="muted">${country.country_iso3} · ${country.region_name} · <b>${country.income_group_name}</b> · capital ${country.capital_city} · lending type ${country.lending_type_name}</p>
+<div class="page-head">
+  <h1>${country.country_name}</h1>
+  <p>${country.region_name}. ${country.income_group_name}. Capital: ${country.capital_city}. Lending type: ${country.lending_type_name}. ISO code ${country.country_iso3}.</p>
+</div>
 
 ```js
 const byIndicator = d3.groups(obs, (d) => d.indicator_code);
@@ -50,8 +51,8 @@ ${byIndicator.map((g) => resize((width) => card(g, width)))}
 
 ```js
 display(Inputs.table(obs, {
-  columns: ["indicator_short_name", "year", "value", "observation_status", "source_request_url", "source_json_path"],
-  header: {indicator_short_name: "Indicator", year: "Year", value: "Value", observation_status: "Status", source_request_url: "API request", source_json_path: "JSON path"},
+  columns: ["indicator_name", "year", "value", "observation_status", "source_request_url", "source_json_path"],
+  header: {indicator_name: "Indicator", year: "Year", value: "Value", observation_status: "Status", source_request_url: "API request", source_json_path: "JSON path"},
   format: {
     value: fmt,
     year: (d) => d,
@@ -66,7 +67,6 @@ display(Inputs.table(obs, {
 ```
 
 <style>
-.big { font-size: 1.8rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-.small { font-size: 0.85rem; font-weight: 400; }
-.card h2 { color: var(--theme-foreground-muted); }
+.big { font-size: 26px; font-weight: 600; margin-top: 0.35rem; }
+.small { font-size: 13px; font-weight: 400; }
 </style>

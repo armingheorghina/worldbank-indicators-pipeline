@@ -3,9 +3,10 @@ title: Latest comparison
 toc: false
 ---
 
-# Latest comparison · Q3
-
-How do the selected countries compare for the latest available year of each indicator? Countries can report up to different years, so this page shows two views: each country's **own latest value**, and the **latest year that all countries report**, for a like-for-like ranking.
+<div class="page-head">
+  <h1><span class="q">Q3</span>Latest comparison</h1>
+  <p>How do the countries compare at the latest available year of each indicator? Countries can report up to different years, so you can rank each country at its own latest year, or all countries at the latest year they all report.</p>
+</div>
 
 ```js
 import {rows, fmt, BLUE, indicatorOptions} from "./components/util.js";
@@ -14,8 +15,10 @@ const indicators = rows(await FileAttachment("data/wb/indicators.parquet").parqu
 ```
 
 ```js
-const indicator = view(Inputs.select(indicatorOptions(indicators), {label: "Indicator"}));
-const view_ = view(Inputs.radio(["Each country's latest year", "Latest common year"], {label: "Compare at", value: "Each country's latest year"}));
+const indicatorInput = Inputs.select(indicatorOptions(indicators), {label: "Indicator"});
+const viewInput = Inputs.radio(["Each country's latest year", "Latest common year"], {label: "Compare at", value: "Each country's latest year"});
+const indicator = Generators.input(indicatorInput);
+const view_ = Generators.input(viewInput);
 ```
 
 ```js
@@ -28,7 +31,9 @@ const lagging = data.filter((d) => !d.is_on_indicator_latest_year && d.latest_ye
 const commonYear = data[0]?.common_year;
 ```
 
-<p class="muted">${ind.indicator_name} · ${ind.unit}${common ? html` · year <b>${commonYear ?? "n/a"}</b>` : ""}</p>
+<div class="controls">${indicatorInput}${viewInput}</div>
+
+<p class="chart-caption">${ind.indicator_name}, ${ind.unit}${common ? `, year ${commonYear ?? "n/a"}` : ""}</p>
 
 ```js
 display(resize((width) => Plot.plot({
@@ -36,7 +41,7 @@ display(resize((width) => Plot.plot({
   height: 40 + data.length * 34,
   marginLeft: 120,
   marginRight: 90,
-  x: {grid: true, label: null, tickFormat: fmt},
+  x: {grid: true, label: null, tickFormat: fmt, ticks: 6},
   y: {label: null},
   marks: [
     Plot.barX(data, {
@@ -55,8 +60,8 @@ display(resize((width) => Plot.plot({
 
 ```js
 display(lagging.length && !common
-  ? html`<div class="note">Reported up to an earlier year than the others: ${lagging.map((d) => `${d.country_name} (${d.latest_year})`).join(", ")}. Switch to <b>Latest common year</b> for a like-for-like comparison.</div>`
-  : html`<div class="tip">All countries report this indicator up to the same year.</div>`);
+  ? html`<div class="warning" label="Different reporting years">Reported up to an earlier year than the others: ${lagging.map((d) => `${d.country_name} (${d.latest_year})`).join(", ")}. Switch to <b>Latest common year</b> for a like-for-like comparison.</div>`
+  : html`<div class="tip" label="Same reporting year">All countries report this indicator up to the same year, so both views match.</div>`);
 ```
 
 ```js
