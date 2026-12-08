@@ -24,7 +24,7 @@ Prerequisites: [`uv`](https://docs.astral.sh/uv/getting-started/installation/) a
 (uv downloads Python 3.12 itself if needed). No accounts, keys or cloud resources.
 
 ```bash
-git clone <repo-url> && cd worldbank-indicators-pipeline
+git clone https://github.com/armingheorghina/worldbank-indicators-pipeline.git && cd worldbank-indicators-pipeline
 make run            # = uv sync --frozen && uv run wbp run
 ```
 
