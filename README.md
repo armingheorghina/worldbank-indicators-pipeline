@@ -9,6 +9,8 @@ quality, and publishes a small reporting layer (SQL views + CSV).
 This site lets you explore the four analytics questions, plus data quality and per-value lineage, without running anything.
 It is rebuilt on every push to `main` from a fresh live run of this pipeline. See [Interactive site](#interactive-site).
 
+[![Interactive site overview: headline facts, run provenance and latest values for the nine countries](docs/site-overview.png)](https://armingheorghina.github.io/worldbank-indicators-pipeline/)
+
 **Scope (from `config/pipeline.yaml`):** BRA, CAN, DEU, GBR, IND, JPN, MEX, USA, ZAF ×
 `SP.POP.TOTL`, `NY.GDP.MKTP.CD`, `NY.GDP.PCAP.CD`, `SP.DYN.LE00.IN` × 2018–2024.
 
@@ -387,6 +389,7 @@ tests/             pytest suite + recorded API fixtures
 reports/           sample CSV outputs (live run) and demo_missing_data/ (gap demo)
 site/              Observable Framework site (pages + data loader) deployed to GitHub Pages
 dashboard/app.py   optional Streamlit dashboard
+docs/              README screenshot of the site
 scripts/           make_gap_fixtures.py
 ```
 
