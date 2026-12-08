@@ -5,10 +5,14 @@ A local, configuration-driven pipeline that pulls yearly country indicators from
 traceable raw copy of every response, models it into an analytics-ready star schema, checks data
 quality, and publishes a small reporting layer (SQL views + CSV).
 
+**Interactive site: <https://armingheorghina.github.io/worldbank-indicators-pipeline/>**
+This site lets you explore the four analytics questions, plus data quality and per-value lineage, without running anything.
+It is rebuilt on every push to `main` from a fresh live run of this pipeline. See [Interactive site](#interactive-site).
+
 **Scope (from `config/pipeline.yaml`):** BRA, CAN, DEU, GBR, IND, JPN, MEX, USA, ZAF ×
 `SP.POP.TOTL`, `NY.GDP.MKTP.CD`, `NY.GDP.PCAP.CD`, `SP.DYN.LE00.IN` × 2018–2024.
 
-**Stack:** Python 3.12 (uv) · httpx + tenacity · DuckDB · dbt-core + dbt-duckdb · pytest · (optional) Streamlit, Docker.
+**Stack:** Python 3.12 (uv) · httpx + tenacity · DuckDB · dbt-core + dbt-duckdb · pytest · Observable Framework (site) · (optional) Streamlit, Docker.
 
 ---
 
@@ -32,6 +36,7 @@ CSVs to `reports/`. It is safe to run repeatedly.
 | `make test` | Unit + end-to-end tests (offline) + ruff + mypy |
 | `make demo-gaps` | Replays responses with injected gaps → `reports/demo_missing_data/` |
 | `make docs` | dbt docs with lineage graph and column documentation on :8080 |
+| `make site` | Interactive site (Observable Framework) on :3000. Needs Node 20+ |
 | `make dashboard` | Optional Streamlit dashboard on :8501 |
 | `make docker-run` | Full pipeline in Docker (`docker compose run --rm pipeline`) |
 
@@ -345,6 +350,30 @@ is portable dbt SQL.
 
 ---
 
+## Interactive site
+
+The site is not part of the brief. It is a static [Observable Framework](https://observablehq.com/framework/) site published to GitHub Pages
+by `.github/workflows/pages.yml`:
+
+```
+uv run wbp run (live API) ─► data/warehouse.duckdb ─► site/src/data/wb.zip.py ─► Parquet ─► static site ─► GitHub Pages
+          └─ on failure: uv run wbp run --replay tests/fixtures/api
+```
+
+- **No new modelling:** the data loader reads the existing marts and reporting views, plus `dbt/target/run_results.json`
+  for the test results, and writes them to Parquet. Filtering and charting run in the browser (Observable Plot), so no
+  server is needed.
+- **Pages:**
+  - One page for each analytics question: Q1 data quality and lineage, Q2 YoY heatmap, Q3 latest comparison, Q4 income groups.
+  - Trends by country (small multiples).
+  - A profile page for each country.
+- **Provenance:** every build shows whether it came from the live API or the recorded-response fallback, along with
+  the ingestion run id and the source's `lastupdated` date.
+- **Lineage explorer:** shows any value's API request URL, raw response sha256 and JSON path.
+- **Why Observable Framework:** it is built for data apps as code, with data loaders, static output and good charting
+  defaults. Evidence.dev was the first choice, but its maintained path is now the hosted Evidence Studio.
+- **Local preview:** `make run && make site` (Node 20+).
+
 ## Repository layout
 
 ```
@@ -354,6 +383,7 @@ dbt/models/        staging/ · intermediate/ · marts/ · reporting/   (+ _*.yml
 dbt/tests/         singular data-quality tests (+ generic/)
 tests/             pytest suite + recorded API fixtures
 reports/           sample CSV outputs (live run) and demo_missing_data/ (gap demo)
+site/              Observable Framework site (pages + data loader) deployed to GitHub Pages
 dashboard/app.py   optional Streamlit dashboard
 scripts/           make_gap_fixtures.py
 ```
@@ -374,6 +404,7 @@ scripts/           make_gap_fixtures.py
   - probing the live API for response shapes and quirks (HTTP-200 error payloads, string
     `per_page`, trailing spaces),
   - scaffolding code, SQL and tests,
+  - building the interactive site's pages and deploy workflow (checked with headless-browser screenshots),
   - drafting this README.
 - **What I owned:** the architecture and modelling decisions (snapshot-per-dataset idempotency,
   dense spine with explicit missing-data status, config-driven aggregation and consistency rules,
@@ -384,6 +415,7 @@ scripts/           make_gap_fixtures.py
 - **Bugs caught during development:**
   - dbt-duckdb holding the database file open during export,
   - root logging configured before the CLI's,
-  - a possible fan-out join when a dataset has several pages.
+  - a possible fan-out join when a dataset has several pages,
+  - the site failing to load in the browser until the Parquet files were extracted at build time.
 
 Data © World Bank, licensed CC BY 4.0.
