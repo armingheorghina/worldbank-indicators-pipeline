@@ -24,6 +24,7 @@ from typing import Any
 import duckdb
 
 from wbp.client import ApiPage
+from wbp.config import ScopeConfig
 
 DDL = """
 CREATE SCHEMA IF NOT EXISTS raw;
@@ -65,12 +66,27 @@ CREATE TABLE IF NOT EXISTS raw.entity_snapshots (
     PRIMARY KEY (run_id, entity_key, page)
 );
 
-CREATE TABLE IF NOT EXISTS raw.requested_scope (
-    country_iso3          VARCHAR NOT NULL,
-    indicator_code        VARCHAR NOT NULL,
-    indicator_short_name  VARCHAR NOT NULL,
-    year                  INTEGER NOT NULL,
-    PRIMARY KEY (country_iso3, indicator_code, year)
+-- Requested scope = the *current* configuration, replaced on every run.
+-- dbt builds the dense country x indicator x year spine from these tables.
+CREATE TABLE IF NOT EXISTS raw.config_countries (
+    country_iso3 VARCHAR PRIMARY KEY
+);
+
+CREATE TABLE IF NOT EXISTS raw.config_years (
+    year INTEGER PRIMARY KEY
+);
+
+CREATE TABLE IF NOT EXISTS raw.config_indicators (
+    indicator_code          VARCHAR PRIMARY KEY,
+    short_name              VARCHAR NOT NULL,
+    unit                    VARCHAR,
+    aggregation             VARCHAR NOT NULL,
+    weight_code             VARCHAR,
+    numerator_code          VARCHAR,
+    denominator_code        VARCHAR,
+    valid_min               DOUBLE,
+    valid_max               DOUBLE,
+    max_abs_yoy_pct         DOUBLE
 );
 """
 
@@ -129,9 +145,18 @@ class RawStore:
                     RETURNING response_id
                     """,
                     [
-                        p.response_id, p.entity_key, p.request_url, p.page, p.pages, p.total,
-                        p.source_last_updated, p.http_status, p.payload_canonical,
-                        p.fetched_at, run_id, str(landing),
+                        p.response_id,
+                        p.entity_key,
+                        p.request_url,
+                        p.page,
+                        p.pages,
+                        p.total,
+                        p.source_last_updated,
+                        p.http_status,
+                        p.payload_canonical,
+                        p.fetched_at,
+                        run_id,
+                        str(landing),
                     ],
                 ).fetchall()
                 new += len(inserted)
@@ -167,12 +192,36 @@ class RawStore:
         return path
 
     # ------------------------------------------------------------------ scope
-    def replace_requested_scope(self, rows: list[tuple[str, str, str, int]]) -> None:
-        """The requested scope (spine) mirrors the *current* config: replaced every run."""
+    def replace_config_scope(self, scope: ScopeConfig) -> None:
+        """Mirror the current config into raw.config_* (single source of truth for dbt)."""
+        indicators = [
+            (
+                i.code,
+                i.short_name,
+                i.unit,
+                i.aggregation,
+                i.weight,
+                i.derived_from.numerator if i.derived_from else None,
+                i.derived_from.denominator if i.derived_from else None,
+                i.valid_min,
+                i.valid_max,
+                i.max_abs_yoy_pct,
+            )
+            for i in scope.indicators
+        ]
         self.con.execute("BEGIN TRANSACTION")
         try:
-            self.con.execute("DELETE FROM raw.requested_scope")
-            self.con.executemany("INSERT INTO raw.requested_scope VALUES (?,?,?,?)", rows)
+            for table in ("config_countries", "config_years", "config_indicators"):
+                self.con.execute(f"DELETE FROM raw.{table}")
+            self.con.executemany(
+                "INSERT INTO raw.config_countries VALUES (?)", [(c,) for c in scope.countries]
+            )
+            self.con.executemany(
+                "INSERT INTO raw.config_years VALUES (?)", [(y,) for y in scope.years]
+            )
+            self.con.executemany(
+                "INSERT INTO raw.config_indicators VALUES (?,?,?,?,?,?,?,?,?,?)", indicators
+            )
             self.con.execute("COMMIT")
         except Exception:
             self.con.execute("ROLLBACK")

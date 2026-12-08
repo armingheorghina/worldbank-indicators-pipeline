@@ -1,0 +1,24 @@
+version: 2
+
+sources:
+  - name: raw
+    description: >
+      Bronze layer written by the Python ingestion (`wbp ingest`). API pages are stored verbatim and
+      content-addressed; config tables mirror the current pipeline configuration.
+    schema: raw
+    tables:
+      - name: api_responses
+        description: One row per distinct API page payload (deduplicated by content hash).
+        columns:
+          - name: response_id
+            data_tests: [unique, not_null]
+      - name: entity_snapshots
+        description: Per run, the complete set of pages that formed each dataset (entity_key).
+      - name: ingestion_runs
+        description: Operational log of ingestion runs.
+        columns:
+          - name: run_id
+            data_tests: [unique, not_null]
+      - name: config_countries
+      - name: config_years
+      - name: config_indicators

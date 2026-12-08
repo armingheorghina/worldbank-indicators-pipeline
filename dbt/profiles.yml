@@ -1,0 +1,8 @@
+wbp:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      # absolute path injected by the `wbp` CLI; default works when running dbt from ./dbt
+      path: "{{ env_var('WBP_WAREHOUSE_PATH', '../data/warehouse.duckdb') }}"
+      threads: 4

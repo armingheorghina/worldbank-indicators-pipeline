@@ -144,9 +144,7 @@ class WorldBankClient:
         log.info("fetched %s: %d page(s), %d row(s)", entity_key, len(pages), received)
         return pages
 
-    def _iter_pages(
-        self, entity_key: str, path: str, params: dict[str, Any]
-    ) -> Iterator[ApiPage]:
+    def _iter_pages(self, entity_key: str, path: str, params: dict[str, Any]) -> Iterator[ApiPage]:
         page_no, pages = 1, 1
         while page_no <= pages:
             page = self._get_page(entity_key, path, params, page_no)
@@ -173,9 +171,7 @@ class WorldBankClient:
                 return self._request(entity_key, path, query, page_no)
         raise AssertionError("unreachable")  # pragma: no cover
 
-    def _request(
-        self, entity_key: str, path: str, query: dict[str, Any], page_no: int
-    ) -> ApiPage:
+    def _request(self, entity_key: str, path: str, query: dict[str, Any], page_no: int) -> ApiPage:
         try:
             resp = self._http.get(path, params=query)
         except httpx.TransportError as exc:  # timeouts, DNS, connection resets...

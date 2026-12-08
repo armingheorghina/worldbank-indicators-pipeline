@@ -1,0 +1,35 @@
+name: wbp
+version: "1.0.0"
+config-version: 2
+profile: wbp
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets: ["target", "logs"]
+
+vars:
+  # relative tolerance for derived-indicator consistency (e.g. GDP/pop vs GDP per capita)
+  consistency_tolerance: 0.02
+
+models:
+  wbp:
+    +persist_docs: {relation: true, columns: true}
+    staging:
+      +schema: staging
+      +materialized: view
+    intermediate:
+      +schema: intermediate
+      +materialized: view
+    marts:
+      +schema: marts
+      +materialized: table
+      +contract: {enforced: true}
+    reporting:
+      +schema: reporting
+      +materialized: view
+
+data_tests:
+  wbp:
+    +severity: error

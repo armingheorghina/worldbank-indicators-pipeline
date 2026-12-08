@@ -1,0 +1,167 @@
+version: 2
+
+models:
+  - name: dim_country
+    description: >
+      Country dimension. **Grain:** one row per country in scope. **PK:** `country_iso3`.
+      `income_group_*` is the World Bank's current classification (SCD1); history is not tracked.
+    columns:
+      - name: country_iso3
+        data_type: varchar
+        description: ISO 3166-1 alpha-3 code (business key).
+        constraints: [{type: not_null}, {type: primary_key}]
+        data_tests: [unique, not_null]
+      - name: country_iso2
+        data_type: varchar
+      - name: country_name
+        data_type: varchar
+        description: Null means the configured ISO3 code is unknown to the API (test fails).
+        data_tests: [not_null]
+      - name: region_code
+        data_type: varchar
+      - name: region_name
+        data_type: varchar
+      - name: income_group_code
+        data_type: varchar
+        data_tests:
+          - not_null
+          - accepted_values: {arguments: {values: [HIC, UMC, LMC, LIC, INX]}}
+      - name: income_group_name
+        data_type: varchar
+      - name: lending_type_code
+        data_type: varchar
+      - name: lending_type_name
+        data_type: varchar
+      - name: capital_city
+        data_type: varchar
+      - name: latitude
+        data_type: double
+      - name: longitude
+        data_type: double
+      - name: source_response_id
+        data_type: varchar
+        description: sha256 of the raw API page this row was parsed from (raw.api_responses).
+      - name: source_request_url
+        data_type: varchar
+      - name: ingestion_run_id
+        data_type: varchar
+
+  - name: dim_indicator
+    description: >
+      Indicator dimension. **Grain:** one row per indicator in scope. **PK:** `indicator_code`.
+      API metadata enriched with config semantics (unit, aggregation rule, DQ thresholds).
+    columns:
+      - name: indicator_code
+        data_type: varchar
+        constraints: [{type: not_null}, {type: primary_key}]
+        data_tests: [unique, not_null]
+      - name: indicator_short_name
+        data_type: varchar
+        data_tests: [unique, not_null]
+      - name: indicator_name
+        data_type: varchar
+      - name: unit
+        data_type: varchar
+      - name: aggregation_method
+        data_type: varchar
+        data_tests:
+          - accepted_values: {arguments: {values: [sum, mean, weighted_mean, ratio]}}
+      - name: aggregation_weight_code
+        data_type: varchar
+      - name: derived_numerator_code
+        data_type: varchar
+      - name: derived_denominator_code
+        data_type: varchar
+      - name: valid_min
+        data_type: double
+      - name: valid_max
+        data_type: double
+      - name: max_abs_yoy_pct
+        data_type: double
+      - name: source_database
+        data_type: varchar
+      - name: source_organization
+        data_type: varchar
+      - name: description
+        data_type: varchar
+      - name: source_response_id
+        data_type: varchar
+        data_tests: [not_null]
+      - name: source_request_url
+        data_type: varchar
+      - name: ingestion_run_id
+        data_type: varchar
+
+  - name: fct_indicator_observation
+    description: >
+      Indicator observations. **Grain:** one row per country x indicator x year in the requested
+      scope, including years with no data (dense). **PK:** (`country_iso3`, `indicator_code`, `year`).
+      **FKs:** `country_iso3` -> dim_country, `indicator_code` -> dim_indicator.
+      Missing data is explicit in `observation_status`; `value` is NULL (never 0) when not reported.
+    data_tests:
+      - unique_combination_of_columns:
+          arguments: {combination_of_columns: [country_iso3, indicator_code, year]}
+    columns:
+      - name: country_iso3
+        data_type: varchar
+        constraints: [{type: not_null}]
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_country'), field: country_iso3}}
+      - name: indicator_code
+        data_type: varchar
+        constraints: [{type: not_null}]
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_indicator'), field: indicator_code}}
+      - name: year
+        data_type: integer
+        constraints: [{type: not_null}]
+        data_tests: [not_null]
+      - name: value
+        data_type: double
+        description: Observation value in the indicator's unit. NULL when not reported.
+      - name: observation_status
+        data_type: varchar
+        description: >
+          reported | null_in_source (API returned the row with a null value) |
+          not_returned (API returned no row) | not_ingested (dataset never fetched successfully).
+        constraints: [{type: not_null}]
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments: {values: [reported, null_in_source, not_returned, not_ingested]}
+      - name: is_reported
+        data_type: boolean
+      - name: source_obs_status
+        data_type: varchar
+        description: World Bank observation status flag (e.g. estimate), passed through.
+      - name: source_decimals
+        data_type: integer
+      - name: source_response_id
+        data_type: varchar
+        description: sha256 id of the raw API page (raw.api_responses.response_id) - full lineage.
+      - name: source_request_url
+        data_type: varchar
+        description: Exact API URL that returned this value.
+      - name: source_page
+        data_type: integer
+      - name: source_json_path
+        data_type: varchar
+        description: JSON path of the row inside the raw payload, e.g. $[1][17].
+      - name: source_last_updated
+        data_type: date
+        description: World Bank `lastupdated` of the source database at fetch time.
+      - name: ingestion_run_id
+        data_type: varchar
+        data_tests: [not_null]
+      - name: fetched_at
+        data_type: timestamp with time zone
+
+  - name: fct_country_year_wide
+    description: >
+      Analyst convenience table (pivot of fct_indicator_observation).
+      **Grain:** one row per country x year; one column per configured indicator (short_name).
+    data_tests:
+      - unique_combination_of_columns:
+          arguments: {combination_of_columns: [country_iso3, year]}

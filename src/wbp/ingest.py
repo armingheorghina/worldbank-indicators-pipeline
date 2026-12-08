@@ -56,9 +56,7 @@ def run_ingestion(
                 ("countries", lambda: client.countries(scope.countries)),
             ]
             for code in scope.indicator_codes:
-                jobs.append(
-                    (f"indicator:{code}", lambda c=code: client.indicator_metadata(c))
-                )
+                jobs.append((f"indicator:{code}", lambda c=code: client.indicator_metadata(c)))
                 jobs.append(
                     (
                         f"observations:{code}",
@@ -77,14 +75,7 @@ def run_ingestion(
                     log.error("dataset %s failed: %s", entity_key, exc)
                     result.entities_failed[entity_key] = str(exc)
 
-        store.replace_requested_scope(
-            [
-                (country, ind.code, ind.short_name, year)
-                for country in scope.countries
-                for ind in scope.indicators
-                for year in scope.years
-            ]
-        )
+        store.replace_config_scope(scope)
     except Exception as exc:
         store.finish_run(
             result.run_id,

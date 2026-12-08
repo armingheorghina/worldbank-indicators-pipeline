@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 from pathlib import Path
+from typing import Literal
 
 import yaml
 from pydantic import BaseModel, Field, field_validator, model_validator
@@ -22,9 +23,35 @@ class ApiConfig(BaseModel):
     backoff_max_seconds: float = Field(30, ge=0)
 
 
+class DerivedFrom(BaseModel):
+    numerator: str
+    denominator: str
+
+
 class IndicatorConfig(BaseModel):
     code: str
     short_name: str
+    unit: str | None = None
+    aggregation: Literal["sum", "mean", "weighted_mean", "ratio"] = "mean"
+    weight: str | None = None
+    derived_from: DerivedFrom | None = None
+    valid_min: float | None = None
+    valid_max: float | None = None
+    max_abs_yoy_pct: float | None = Field(None, gt=0)
+
+    @model_validator(mode="after")
+    def _aggregation_args(self) -> IndicatorConfig:
+        if self.aggregation == "weighted_mean" and not self.weight:
+            raise ValueError(f"{self.code}: aggregation 'weighted_mean' requires `weight`")
+        if self.aggregation == "ratio" and not self.derived_from:
+            raise ValueError(f"{self.code}: aggregation 'ratio' requires `derived_from`")
+        if (
+            self.valid_min is not None
+            and self.valid_max is not None
+            and self.valid_min > self.valid_max
+        ):
+            raise ValueError(f"{self.code}: valid_min > valid_max")
+        return self
 
     @field_validator("code")
     @classmethod
@@ -69,6 +96,14 @@ class ScopeConfig(BaseModel):
             vals = [getattr(i, attr) for i in self.indicators]
             if len(vals) != len(set(vals)):
                 raise ValueError(f"duplicate indicator {attr} in config")
+        codes = set(self.indicator_codes)
+        for ind in self.indicators:
+            refs = [ind.weight] if ind.weight else []
+            if ind.derived_from:
+                refs += [ind.derived_from.numerator, ind.derived_from.denominator]
+            missing = [r for r in refs if r not in codes]
+            if missing:
+                raise ValueError(f"{ind.code} references indicators not in scope: {missing}")
         return self
 
     @property
