@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: rpt_missing_data
+    description: "Q1 - every country x indicator x year that is not reported, with reason and country-year completeness."
+  - name: rpt_completeness_summary
+    description: "Q1 companion - completeness % and missing years per country x indicator."
+    data_tests:
+      - unique_combination_of_columns:
+          arguments: {combination_of_columns: [country_iso3, indicator_code]}
+  - name: rpt_yoy_change
+    description: >
+      Q2 - year-over-year change vs the previous calendar year. `pct_change` is NULL when the prior
+      value is missing or zero; `yoy_status` explains why (ok | prior_missing | prior_zero |
+      current_missing | first_year_in_scope).
+    data_tests:
+      - unique_combination_of_columns:
+          arguments: {combination_of_columns: [country_iso3, indicator_code, year]}
+    columns:
+      - name: yoy_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments: {values: [ok, prior_missing, prior_zero, current_missing, first_year_in_scope]}
+  - name: rpt_latest_comparison
+    description: >
+      Q3 - per indicator, each country's latest reported value and rank, plus the value/rank at the
+      latest year common to all countries (for a like-for-like comparison).
+    data_tests:
+      - unique_combination_of_columns:
+          arguments: {combination_of_columns: [indicator_code, country_iso3]}
+  - name: rpt_income_group_by_year
+    description: >
+      Q4 - indicators aggregated by World Bank income group and year using the configured
+      aggregation rule; coverage columns flag incomplete groups.
+    data_tests:
+      - unique_combination_of_columns:
+          arguments: {combination_of_columns: [income_group_code, indicator_code, year]}
