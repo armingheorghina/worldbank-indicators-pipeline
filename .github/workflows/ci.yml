@@ -1,0 +1,24 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - name: Install
+        run: uv sync --frozen
+      - name: Lint and type-check
+        run: make lint
+      - name: Unit + end-to-end tests (offline, recorded API responses)
+        run: uv run pytest
+      - name: Full pipeline from recorded responses
+        run: uv run wbp run --replay tests/fixtures/api
+      - name: Missing-data demo
+        run: make demo-gaps
