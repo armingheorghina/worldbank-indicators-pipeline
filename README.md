@@ -366,8 +366,6 @@ scripts/           make_gap_fixtures.py
 - **Publish safely and observe it:** a write-audit-publish swap for the reporting schema, plus
   structured JSON logs and metrics export.
 - **Large scopes:** split long country lists into batches, to stay within URL-length limits.
-- **Unverified locally:** the Docker image wasn't run here (the Docker daemon wasn't available).
-  It is a standard uv image, and the same commands run in CI.
 
 ## AI usage
 
