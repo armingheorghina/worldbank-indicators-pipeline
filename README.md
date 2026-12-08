@@ -177,7 +177,9 @@ scope:
       valid_min: 0
 ```
 
-…or pass it ad hoc: `uv run wbp run --country FRA --indicator SP.URB.TOTL`. The config is validated
+…or pass it ad hoc: `uv run wbp run --country FRA --indicator SP.URB.TOTL`. An indicator added with
+`--indicator` has no semantics configured, so it defaults to `aggregation: mean` with no range checks.
+For counts such as population, declare `aggregation: sum` in the YAML so the income-group totals are right. The config is validated
 with pydantic: it checks ISO3 format, indicator-code format, year range, duplicates, and that
 `weight`/`derived_from` reference indicators in scope.
 

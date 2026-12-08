@@ -23,8 +23,8 @@ from typing import Any
 
 import httpx
 from tenacity import (
+    RetryCallState,
     Retrying,
-    before_sleep_log,
     retry_if_exception_type,
     stop_after_attempt,
     wait_exponential_jitter,
@@ -89,6 +89,12 @@ class ApiPage:
         makes raw ingestion idempotent.
         """
         return sha256(f"{self.entity_key}|{self.page}|{self.payload_canonical}")
+
+
+def _log_retry(state: RetryCallState) -> None:
+    exc = state.outcome.exception() if state.outcome else None
+    wait = state.next_action.sleep if state.next_action else 0.0
+    log.warning("attempt %d failed: %s; retrying in %.1fs", state.attempt_number, exc, wait)
 
 
 class WorldBankClient:
@@ -165,7 +171,7 @@ class WorldBankClient:
                 jitter=self.cfg.backoff_initial_seconds,
                 max=self.cfg.backoff_max_seconds,
             ),
-            before_sleep=before_sleep_log(log, logging.WARNING),
+            before_sleep=_log_retry,
             reraise=True,
         )
         for attempt in retrying:
