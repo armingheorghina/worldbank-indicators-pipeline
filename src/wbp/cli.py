@@ -73,7 +73,7 @@ def run(
     ingest_ok = True
     if not skip_ingest:
         transport = replay_transport(replay) if replay else None
-        result = run_ingestion(cfg, transport=transport)
+        result = run_ingestion(cfg, transport=transport, data_mode="replay" if replay else "live")
         ingest_ok = result.succeeded
     if not run_dbt(cfg.storage.warehouse_path):
         log.error("dbt build failed (model error or data-quality test failure)")
@@ -97,7 +97,11 @@ def ingest(
     """Only fetch from the API into the raw layer."""
     _setup_logging(False)
     cfg = _load(config, country, indicator, start_year, end_year)
-    result = run_ingestion(cfg, transport=replay_transport(replay) if replay else None)
+    result = run_ingestion(
+        cfg,
+        transport=replay_transport(replay) if replay else None,
+        data_mode="replay" if replay else "live",
+    )
     raise typer.Exit(code=0 if result.succeeded else 1)
 
 

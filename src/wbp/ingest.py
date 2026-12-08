@@ -36,7 +36,9 @@ class IngestResult:
 
 
 def run_ingestion(
-    cfg: PipelineConfig, transport: httpx.BaseTransport | None = None
+    cfg: PipelineConfig,
+    transport: httpx.BaseTransport | None = None,
+    data_mode: str = "live",
 ) -> IngestResult:
     """Fetch every configured dataset and persist it to the raw layer.
 
@@ -48,7 +50,7 @@ def run_ingestion(
     result = IngestResult(run_id=new_run_id())
     scope = cfg.scope
     store = RawStore(cfg.storage.warehouse_path, cfg.storage.raw_dir)
-    store.start_run(result.run_id, cfg.model_dump(mode="json"))
+    store.start_run(result.run_id, cfg.model_dump(mode="json"), data_mode)
     log.info("ingestion run %s started", result.run_id)
 
     try:

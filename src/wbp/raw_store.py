@@ -38,7 +38,8 @@ CREATE TABLE IF NOT EXISTS raw.ingestion_runs (
     entities_ok       INTEGER,
     entities_failed   INTEGER,
     new_responses     INTEGER,
-    error             VARCHAR
+    error             VARCHAR,
+    data_mode         VARCHAR                    -- live | replay
 );
 
 CREATE TABLE IF NOT EXISTS raw.api_responses (
@@ -102,16 +103,20 @@ class RawStore:
         self.raw_dir = raw_dir
         self.con = duckdb.connect(str(warehouse_path))
         self.con.execute(DDL)
+        # forward-compatible with warehouses created before `data_mode` existed
+        self.con.execute(
+            "ALTER TABLE raw.ingestion_runs ADD COLUMN IF NOT EXISTS data_mode VARCHAR"
+        )
 
     def close(self) -> None:
         self.con.close()
 
     # ------------------------------------------------------------------ runs
-    def start_run(self, run_id: str, config: dict[str, Any]) -> None:
+    def start_run(self, run_id: str, config: dict[str, Any], data_mode: str = "live") -> None:
         self.con.execute(
-            "INSERT INTO raw.ingestion_runs (run_id, started_at, status, config_json) "
-            "VALUES (?, ?, 'running', ?)",
-            [run_id, datetime.now(UTC), json.dumps(config, default=str)],
+            "INSERT INTO raw.ingestion_runs (run_id, started_at, status, config_json, data_mode) "
+            "VALUES (?, ?, 'running', ?, ?)",
+            [run_id, datetime.now(UTC), json.dumps(config, default=str), data_mode],
         )
 
     def finish_run(

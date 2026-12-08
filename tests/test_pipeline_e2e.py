@@ -25,7 +25,9 @@ FACT_KEY_COLS = "country_iso3, indicator_code, year, value, observation_status, 
 
 
 def run(cfg: PipelineConfig, fixtures: Path, transport: httpx.BaseTransport | None = None):
-    result = run_ingestion(cfg, transport=transport or replay_transport(fixtures))
+    result = run_ingestion(
+        cfg, transport=transport or replay_transport(fixtures), data_mode="replay"
+    )
     return result, run_dbt(cfg.storage.warehouse_path)
 
 
@@ -57,6 +59,7 @@ def test_rerun_with_unchanged_source_creates_no_duplicates(cfg, fixtures_dir):
     assert sorted(p.name for p in Path(cfg.storage.raw_dir).rglob("*.json")) == files
     assert fact_snapshot(cfg) == first
     assert len(first) == 9 * 4 * 7
+    assert {m for (m,) in q(cfg, "select distinct data_mode from raw.ingestion_runs")} == {"replay"}
     # every analytical row is traceable to a stored raw page
     assert (
         scalar(
