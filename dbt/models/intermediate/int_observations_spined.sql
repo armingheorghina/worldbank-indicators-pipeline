@@ -9,13 +9,15 @@ obs as (
 ),
 
 ingested_datasets as (
-    -- which indicators have a current observations snapshot at all
-    select distinct
-        split_part(entity_key, ':', 2) as indicator_code,
-        ingestion_run_id,
-        source_last_updated
+    -- one row per indicator that has a current observations snapshot (any number of pages)
+    select
+        split_part(entity_key, ':', 2)      as indicator_code,
+        any_value(ingestion_run_id)         as ingestion_run_id,   -- one run per snapshot
+        max(source_last_updated)            as source_last_updated,
+        arg_min(source_request_url, source_page) as first_page_request_url
     from {{ ref('stg_wb__current_responses') }}
     where entity_key like 'observations:%'
+    group by 1
 )
 
 select
@@ -33,7 +35,8 @@ select
     obs.source_obs_status,
     obs.source_decimals,
     obs.source_response_id,
-    obs.source_request_url,
+    -- for gaps: the request that was made but did not return the row
+    coalesce(obs.source_request_url, ds.first_page_request_url) as source_request_url,
     obs.source_page,
     obs.source_json_path,
     coalesce(obs.source_last_updated, try_cast(ds.source_last_updated as date))
