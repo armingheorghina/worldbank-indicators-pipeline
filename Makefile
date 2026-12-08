@@ -1,7 +1,7 @@
 .DEFAULT_GOAL := help
 UV ?= uv
 
-.PHONY: help setup run run-offline test lint format docs dashboard demo-gaps docker-run clean
+.PHONY: help setup run run-offline test lint format docs dashboard site site-build demo-gaps docker-run clean
 
 help: ## Show available targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-12s\033[0m %s\n", $$1, $$2}'
@@ -35,6 +35,12 @@ docs: setup ## Generate and serve dbt docs (lineage graph, column docs) on :8080
 dashboard: ## Streamlit dashboard over the marts (run `make run` first)
 	$(UV) sync --frozen --extra dashboard
 	$(UV) run streamlit run dashboard/app.py
+
+site: ## Interactive site (Observable Framework) on :3000, from the local warehouse (run `make run` first)
+	cd site && npm ci && npm run dev
+
+site-build: ## Build the static site into site/dist (run `make run` first)
+	cd site && npm ci && npm run build
 
 demo-gaps: setup ## Show missing-data handling: replay fixtures with injected gaps
 	$(UV) run python scripts/make_gap_fixtures.py data/demo_gaps/api

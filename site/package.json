@@ -1,0 +1,17 @@
+{
+  "name": "wbp-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "clean": "rm -rf src/.observablehq/cache dist",
+    "build": "observable build",
+    "dev": "observable preview",
+    "observable": "observable"
+  },
+  "dependencies": {
+    "@observablehq/framework": "^1.13.4"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
