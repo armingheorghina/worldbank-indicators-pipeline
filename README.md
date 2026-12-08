@@ -401,23 +401,35 @@ scripts/           make_gap_fixtures.py
 
 ## AI usage
 
-- **What AI did:** I used Claude Code (Claude Opus) as a pair programmer. It helped with:
-  - reviewing the brief and drafting the task plan,
+The brief encourages AI tools, and I used Claude Code (Claude Opus) throughout, as a pair programmer.
+
+- **My decisions:**
+  - the stack (dbt + DuckDB, a custom httpx client, uv) and the scope of the extras (Docker, CI, the
+    dashboard, and later the interactive site, where I switched from Evidence.dev to Observable Framework);
+  - how the repo is shared;
+  - approving the implementation plan before any code was written.
+- **Proposed by the AI, reviewed and approved by me:**
+  - the task plan and the modelling approach: snapshot-per-dataset idempotency, a dense spine with
+    an explicit missing-data status, config-driven aggregation and consistency rules, and the layer
+    boundaries. I can walk through each of these trade-offs.
+- **Done by the AI:**
   - probing the live API for response shapes and quirks (HTTP-200 error payloads, string
-    `per_page`, trailing spaces),
-  - scaffolding code, SQL and tests,
-  - building the interactive site's pages and deploy workflow (checked with headless-browser screenshots),
+    `per_page`, trailing spaces);
+  - writing the code, SQL, tests, site and CI workflows;
   - drafting this README.
-- **What I owned:** the architecture and modelling decisions (snapshot-per-dataset idempotency,
-  dense spine with explicit missing-data status, config-driven aggregation and consistency rules,
-  layer boundaries) were mine and discussed before implementation.
-- **How it was checked:** every change was run against the live API and the offline suite. I
-  reviewed generated code and SQL and verified outputs by hand (for example, the income-group
-  aggregates and spot values against the API URLs stored in the lineage columns).
-- **Bugs caught during development:**
-  - dbt-duckdb holding the database file open during export,
-  - root logging configured before the CLI's,
-  - a possible fan-out join when a dataset has several pages,
-  - the site failing to load in the browser until the Parquet files were extracted at build time.
+- **How it was checked:** mostly automatically, and I reviewed the results.
+  - 54 dbt models and data-quality tests run on every build, including cross-indicator consistency.
+  - The offline pytest suite (37 tests) covers paging, retries, idempotency, corrections and
+    injected gaps.
+  - CI runs everything on each push.
+  - Full runs against the live API, a re-run to confirm idempotency, and a clean-clone run.
+  - Headless-browser screenshots of every site page.
+  - Each value carries its source API URL, so any number can be checked against the World Bank directly.
+- **Bugs caught along the way:**
+  - dbt-duckdb holding the database file open during export;
+  - root logging configured before the CLI's;
+  - a possible fan-out join when a dataset has several pages;
+  - the site failing to load in the browser until the Parquet files were extracted at build time;
+  - retry warnings that didn't name the failed request.
 
 Data © World Bank, licensed CC BY 4.0.
