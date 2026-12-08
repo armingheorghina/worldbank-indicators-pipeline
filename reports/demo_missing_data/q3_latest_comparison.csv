@@ -1,0 +1,37 @@
+indicator_code,indicator_short_name,unit,country_iso3,country_name,income_group_name,latest_year,latest_value,is_on_indicator_latest_year,latest_rank,latest_pct_of_leader,common_year,common_year_value,common_year_rank
+NY.GDP.MKTP.CD,gdp_usd,current US$,BRA,Brazil,Upper middle income,2024,2185821610689.31,true,7,7.46,2023,2191131765684.63,7
+NY.GDP.MKTP.CD,gdp_usd,current US$,CAN,Canada,High income,2024,2270076189683.46,true,6,7.75,2023,2196593836347.42,6
+NY.GDP.MKTP.CD,gdp_usd,current US$,DEU,Germany,High income,2024,4685592577804.69,true,2,15.99,2023,4562207532490.28,2
+NY.GDP.MKTP.CD,gdp_usd,current US$,GBR,United Kingdom,High income,2024,3695539513534.15,true,5,12.61,2023,3420796653789.08,5
+NY.GDP.MKTP.CD,gdp_usd,current US$,IND,India,Lower middle income,2024,3760813470500.86,true,4,12.84,2023,3500906030644.76,4
+NY.GDP.MKTP.CD,gdp_usd,current US$,JPN,Japan,High income,2023,4384854269961.93,false,3,14.97,2023,4384854269961.93,3
+NY.GDP.MKTP.CD,gdp_usd,current US$,MEX,Mexico,Upper middle income,2024,1830489311088.89,true,8,6.25,2023,1794410347718.25,8
+NY.GDP.MKTP.CD,gdp_usd,current US$,USA,United States,High income,2024,29298013000000.0,true,1,100.0,2023,27811517000000.0,1
+NY.GDP.MKTP.CD,gdp_usd,current US$,ZAF,South Africa,Upper middle income,2024,401144998373.585,true,9,1.37,2023,381440724491.232,9
+NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$ per person,BRA,Brazil,Upper middle income,2024,10310.5486973693,true,7,11.97,2023,10377.5892792557,7
+NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$ per person,CAN,Canada,High income,2024,55015.7066917734,true,3,63.85,2023,54847.5370112652,2
+NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$ per person,DEU,Germany,High income,2024,56103.7323182554,true,2,65.11,2023,54776.7668235491,3
+NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$ per person,GBR,United Kingdom,High income,2024,53341.3131094262,true,4,61.9,2023,49919.6896621586,4
+NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$ per person,IND,India,Lower middle income,2024,2591.9916607122,true,9,3.01,2023,2434.44826340989,9
+NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$ per person,JPN,Japan,High income,2023,35215.003535366,false,5,40.87,2023,35215.003535366,5
+NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$ per person,MEX,Mexico,Upper middle income,2024,13988.0423745241,true,6,16.23,2023,13830.843848864,6
+NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$ per person,USA,United States,High income,2024,86169.6641581917,true,1,100.0,2023,82586.7847707894,1
+NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$ per person,ZAF,South Africa,Upper middle income,2024,6267.186814093,true,8,7.27,2023,6034.27208964673,8
+SP.DYN.LE00.IN,life_expectancy_years,years,BRA,Brazil,Upper middle income,2024,76.023,true,6,90.46,2022,74.872,6
+SP.DYN.LE00.IN,life_expectancy_years,years,CAN,Canada,High income,2024,82.1080487804878,true,2,97.71,2022,81.0948780487805,2
+SP.DYN.LE00.IN,life_expectancy_years,years,DEU,Germany,High income,2024,80.7926829268293,true,4,96.14,2022,80.6080487804878,4
+SP.DYN.LE00.IN,life_expectancy_years,years,GBR,United Kingdom,High income,2024,81.3868536585366,true,3,96.85,2022,81.0112195121951,3
+SP.DYN.LE00.IN,life_expectancy_years,years,IND,India,Lower middle income,2023,72.003,false,8,85.68,2022,71.698,8
+SP.DYN.LE00.IN,life_expectancy_years,years,JPN,Japan,High income,2024,84.0363414634146,true,1,100.0,2022,83.9963414634146,1
+SP.DYN.LE00.IN,life_expectancy_years,years,MEX,Mexico,Upper middle income,2024,75.264,true,7,89.56,2022,73.973,7
+SP.DYN.LE00.IN,life_expectancy_years,years,USA,United States,High income,2024,78.890243902439,true,5,93.88,2022,77.4341463414634,5
+SP.DYN.LE00.IN,life_expectancy_years,years,ZAF,South Africa,Upper middle income,2024,66.312,true,9,78.91,2022,65.454,9
+SP.POP.TOTL,population,people,BRA,Brazil,Upper middle income,2024,211998573.0,true,3,14.61,2024,211998573.0,3
+SP.POP.TOTL,population,people,CAN,Canada,High income,2024,41262329.0,true,9,2.84,2024,41262329.0,9
+SP.POP.TOTL,population,people,DEU,Germany,High income,2024,83516593.0,true,6,5.76,2024,83516593.0,6
+SP.POP.TOTL,population,people,GBR,United Kingdom,High income,2024,69281000.0,true,7,4.77,2024,69281000.0,7
+SP.POP.TOTL,population,people,IND,India,Lower middle income,2024,1450935791.0,true,1,100.0,2024,1450935791.0,1
+SP.POP.TOTL,population,people,JPN,Japan,High income,2024,123975371.0,true,5,8.54,2024,123975371.0,5
+SP.POP.TOTL,population,people,MEX,Mexico,Upper middle income,2024,130861007.0,true,4,9.02,2024,130861007.0,4
+SP.POP.TOTL,population,people,USA,United States,High income,2024,340003797.0,true,2,23.43,2024,340003797.0,2
+SP.POP.TOTL,population,people,ZAF,South Africa,Upper middle income,2024,64007187.0,true,8,4.41,2024,64007187.0,8
