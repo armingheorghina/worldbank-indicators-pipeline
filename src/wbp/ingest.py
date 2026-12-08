@@ -7,6 +7,7 @@ import uuid
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
+from functools import partial
 
 import httpx
 
@@ -53,15 +54,19 @@ def run_ingestion(
     try:
         with WorldBankClient(cfg.api, transport=transport) as client:
             jobs: list[tuple[str, Callable[[], list[ApiPage]]]] = [
-                ("countries", lambda: client.countries(scope.countries)),
+                ("countries", partial(client.countries, scope.countries)),
             ]
             for code in scope.indicator_codes:
-                jobs.append((f"indicator:{code}", lambda c=code: client.indicator_metadata(c)))
+                jobs.append((f"indicator:{code}", partial(client.indicator_metadata, code)))
                 jobs.append(
                     (
                         f"observations:{code}",
-                        lambda c=code: client.observations(
-                            c, scope.countries, scope.start_year, scope.end_year
+                        partial(
+                            client.observations,
+                            code,
+                            scope.countries,
+                            scope.start_year,
+                            scope.end_year,
                         ),
                     )
                 )

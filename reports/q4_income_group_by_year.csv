@@ -1,0 +1,85 @@
+income_group_code,income_group_name,indicator_code,indicator_short_name,unit,year,aggregation_method,group_value,min_country_value,max_country_value,countries_in_group,countries_contributing,is_complete,countries
+HIC,High income,NY.GDP.MKTP.CD,gdp_usd,current US$,2018,sum,34488601683085.258,1725330736237.69,20656516000000.0,5,5,true,"CAN, DEU, GBR, JPN, USA"
+HIC,High income,NY.GDP.MKTP.CD,gdp_usd,current US$,2019,sum,35365070826690.39,1743728952156.85,21539982000000.0,5,5,true,"CAN, DEU, GBR, JPN, USA"
+HIC,High income,NY.GDP.MKTP.CD,gdp_usd,current US$,2020,sum,34885565945905.9,1655686966881.99,21375281000000.0,5,5,true,"CAN, DEU, GBR, JPN, USA"
+HIC,High income,NY.GDP.MKTP.CD,gdp_usd,current US$,2021,sum,38523767613986.59,2022377950896.78,23725645000000.0,5,5,true,"CAN, DEU, GBR, JPN, USA"
+HIC,High income,NY.GDP.MKTP.CD,gdp_usd,current US$,2022,sum,40085419049305.125,2200562785046.32,26054614000000.0,5,5,true,"CAN, DEU, GBR, JPN, USA"
+HIC,High income,NY.GDP.MKTP.CD,gdp_usd,current US$,2023,sum,42375969292588.71,2196593836347.42,27811517000000.0,5,5,true,"CAN, DEU, GBR, JPN, USA"
+HIC,High income,NY.GDP.MKTP.CD,gdp_usd,current US$,2024,sum,44139229469380.875,2270076189683.46,29298013000000.0,5,5,true,"CAN, DEU, GBR, JPN, USA"
+HIC,High income,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$ per person,2018,ratio,53753.55406886764,40645.478086519,62875.6661382728,5,5,true,"CAN, DEU, GBR, JPN, USA"
+HIC,High income,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$ per person,2019,ratio,54897.76943830328,41424.8655601543,65227.9565911038,5,5,true,"CAN, DEU, GBR, JPN, USA"
+HIC,High income,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$ per person,2020,ratio,54021.77381127363,40815.1255364787,64465.2971415748,5,5,true,"CAN, DEU, GBR, JPN, USA"
+HIC,High income,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$ per person,2021,ratio,59616.25488125399,41580.739040705,71441.2319805947,5,5,true,"CAN, DEU, GBR, JPN, USA"
+HIC,High income,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$ per person,2022,ratio,61775.82213590922,35548.2645222433,78008.6895811877,5,5,true,"CAN, DEU, GBR, JPN, USA"
+HIC,High income,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$ per person,2023,ratio,64880.966547581076,35215.003535366,82586.7847707894,5,5,true,"CAN, DEU, GBR, JPN, USA"
+HIC,High income,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$ per person,2024,ratio,67076.91099229512,33797.1014287876,86169.6641581917,5,5,true,"CAN, DEU, GBR, JPN, USA"
+HIC,High income,SP.DYN.LE00.IN,life_expectancy_years,years,2018,weighted_mean,80.48474478034143,78.6390243902439,84.2109756097561,5,5,true,"CAN, DEU, GBR, JPN, USA"
+HIC,High income,SP.DYN.LE00.IN,life_expectancy_years,years,2019,weighted_mean,80.66934873690872,78.7878048780488,84.3563414634146,5,5,true,"CAN, DEU, GBR, JPN, USA"
+HIC,High income,SP.DYN.LE00.IN,life_expectancy_years,years,2020,weighted_mean,79.5996712433954,76.9804878048781,84.56,5,5,true,"CAN, DEU, GBR, JPN, USA"
+HIC,High income,SP.DYN.LE00.IN,life_expectancy_years,years,2021,weighted_mean,79.23287274625643,76.3292682926829,84.4456097560976,5,5,true,"CAN, DEU, GBR, JPN, USA"
+HIC,High income,SP.DYN.LE00.IN,life_expectancy_years,years,2022,weighted_mean,79.69898097497314,77.4341463414634,83.9963414634146,5,5,true,"CAN, DEU, GBR, JPN, USA"
+HIC,High income,SP.DYN.LE00.IN,life_expectancy_years,years,2023,weighted_mean,80.30036547526517,78.3853658536585,84.0412195121951,5,5,true,"CAN, DEU, GBR, JPN, USA"
+HIC,High income,SP.DYN.LE00.IN,life_expectancy_years,years,2024,weighted_mean,80.56585305824085,78.890243902439,84.0363414634146,5,5,true,"CAN, DEU, GBR, JPN, USA"
+HIC,High income,SP.POP.TOTL,population,people,2018,sum,641605979.0,37072620.0,328529577.0,5,5,true,"CAN, DEU, GBR, JPN, USA"
+HIC,High income,SP.POP.TOTL,population,people,2019,sum,644198684.0,37618495.0,330226227.0,5,5,true,"CAN, DEU, GBR, JPN, USA"
+HIC,High income,SP.POP.TOTL,population,people,2020,sum,645768613.0,38028638.0,331578104.0,5,5,true,"CAN, DEU, GBR, JPN, USA"
+HIC,High income,SP.POP.TOTL,population,people,2021,sum,646195701.0,38239864.0,332100166.0,5,5,true,"CAN, DEU, GBR, JPN, USA"
+HIC,High income,SP.POP.TOTL,population,people,2022,sum,648885238.0,38950132.0,333996304.0,5,5,true,"CAN, DEU, GBR, JPN, USA"
+HIC,High income,SP.POP.TOTL,population,people,2023,sum,653134063.0,40049088.0,336755052.0,5,5,true,"CAN, DEU, GBR, JPN, USA"
+HIC,High income,SP.POP.TOTL,population,people,2024,sum,658039090.0,41262329.0,340003797.0,5,5,true,"CAN, DEU, GBR, JPN, USA"
+LMC,Lower middle income,NY.GDP.MKTP.CD,gdp_usd,current US$,2018,sum,2702929641648.74,2702929641648.74,2702929641648.74,1,1,true,IND
+LMC,Lower middle income,NY.GDP.MKTP.CD,gdp_usd,current US$,2019,sum,2835606256558.19,2835606256558.19,2835606256558.19,1,1,true,IND
+LMC,Lower middle income,NY.GDP.MKTP.CD,gdp_usd,current US$,2020,sum,2674851578587.27,2674851578587.27,2674851578587.27,1,1,true,IND
+LMC,Lower middle income,NY.GDP.MKTP.CD,gdp_usd,current US$,2021,sum,3167270623260.47,3167270623260.47,3167270623260.47,1,1,true,IND
+LMC,Lower middle income,NY.GDP.MKTP.CD,gdp_usd,current US$,2022,sum,3249938492013.47,3249938492013.47,3249938492013.47,1,1,true,IND
+LMC,Lower middle income,NY.GDP.MKTP.CD,gdp_usd,current US$,2023,sum,3500906030644.76,3500906030644.76,3500906030644.76,1,1,true,IND
+LMC,Lower middle income,NY.GDP.MKTP.CD,gdp_usd,current US$,2024,sum,3760813470500.86,3760813470500.86,3760813470500.86,1,1,true,IND
+LMC,Lower middle income,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$ per person,2018,ratio,1966.2545517167887,1966.25455171679,1966.25455171679,1,1,true,IND
+LMC,Lower middle income,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$ per person,2019,ratio,2041.42863698585,2041.42863698585,2041.42863698585,1,1,true,IND
+LMC,Lower middle income,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$ per person,2020,ratio,1907.0425163766881,1907.04251637669,1907.04251637669,1,1,true,IND
+LMC,Lower middle income,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$ per person,2021,ratio,2239.6138436748233,2239.61384367482,2239.61384367482,1,1,true,IND
+LMC,Lower middle income,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$ per person,2022,ratio,2279.98145719369,2279.98145719369,2279.98145719369,1,1,true,IND
+LMC,Lower middle income,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$ per person,2023,ratio,2434.4482634098886,2434.44826340989,2434.44826340989,1,1,true,IND
+LMC,Lower middle income,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$ per person,2024,ratio,2591.9916607122004,2591.9916607122,2591.9916607122,1,1,true,IND
+LMC,Lower middle income,SP.DYN.LE00.IN,life_expectancy_years,years,2018,weighted_mean,70.415,70.415,70.415,1,1,true,IND
+LMC,Lower middle income,SP.DYN.LE00.IN,life_expectancy_years,years,2019,weighted_mean,70.746,70.746,70.746,1,1,true,IND
+LMC,Lower middle income,SP.DYN.LE00.IN,life_expectancy_years,years,2020,weighted_mean,70.156,70.156,70.156,1,1,true,IND
+LMC,Lower middle income,SP.DYN.LE00.IN,life_expectancy_years,years,2021,weighted_mean,67.282,67.282,67.282,1,1,true,IND
+LMC,Lower middle income,SP.DYN.LE00.IN,life_expectancy_years,years,2022,weighted_mean,71.698,71.698,71.698,1,1,true,IND
+LMC,Lower middle income,SP.DYN.LE00.IN,life_expectancy_years,years,2023,weighted_mean,72.003,72.003,72.003,1,1,true,IND
+LMC,Lower middle income,SP.DYN.LE00.IN,life_expectancy_years,years,2024,weighted_mean,72.235,72.235,72.235,1,1,true,IND
+LMC,Lower middle income,SP.POP.TOTL,population,people,2018,sum,1374659064.0,1374659064.0,1374659064.0,1,1,true,IND
+LMC,Lower middle income,SP.POP.TOTL,population,people,2019,sum,1389030312.0,1389030312.0,1389030312.0,1,1,true,IND
+LMC,Lower middle income,SP.POP.TOTL,population,people,2020,sum,1402617695.0,1402617695.0,1402617695.0,1,1,true,IND
+LMC,Lower middle income,SP.POP.TOTL,population,people,2021,sum,1414203896.0,1414203896.0,1414203896.0,1,1,true,IND
+LMC,Lower middle income,SP.POP.TOTL,population,people,2022,sum,1425423212.0,1425423212.0,1425423212.0,1,1,true,IND
+LMC,Lower middle income,SP.POP.TOTL,population,people,2023,sum,1438069596.0,1438069596.0,1438069596.0,1,1,true,IND
+LMC,Lower middle income,SP.POP.TOTL,population,people,2024,sum,1450935791.0,1450935791.0,1450935791.0,1,1,true,IND
+UMC,Upper middle income,NY.GDP.MKTP.CD,gdp_usd,current US$,2018,sum,3578494804887.1567,405260723892.517,1916933898010.99,3,3,true,"BRA, MEX, ZAF"
+UMC,Upper middle income,NY.GDP.MKTP.CD,gdp_usd,current US$,2019,sum,3566724441290.229,389330032224.269,1873288205059.69,3,3,true,"BRA, MEX, ZAF"
+UMC,Upper middle income,NY.GDP.MKTP.CD,gdp_usd,current US$,2020,sum,2935146653887.345,337974655408.055,1476107231310.49,3,3,true,"BRA, MEX, ZAF"
+UMC,Upper middle income,NY.GDP.MKTP.CD,gdp_usd,current US$,2021,sum,3407203150114.208,419986284375.368,1670647398904.9,3,3,true,"BRA, MEX, ZAF"
+UMC,Upper middle income,NY.GDP.MKTP.CD,gdp_usd,current US$,2022,sum,3826454709394.585,407596043067.885,1951923942083.32,3,3,true,"BRA, MEX, ZAF"
+UMC,Upper middle income,NY.GDP.MKTP.CD,gdp_usd,current US$,2023,sum,4366982837894.112,381440724491.232,2191131765684.63,3,3,true,"BRA, MEX, ZAF"
+UMC,Upper middle income,NY.GDP.MKTP.CD,gdp_usd,current US$,2024,sum,4417455920151.785,401144998373.585,2185821610689.31,3,3,true,"BRA, MEX, ZAF"
+UMC,Upper middle income,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$ per person,2018,ratio,9192.268704573951,6914.1780318076,10084.7937570364,3,3,true,"BRA, MEX, ZAF"
+UMC,Upper middle income,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$ per person,2019,ratio,9080.109471786433,6533.71121032856,10369.5553593527,3,3,true,"BRA, MEX, ZAF"
+UMC,Upper middle income,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$ per person,2020,ratio,7411.569561495515,5580.60383075189,8841.27074929751,3,3,true,"BRA, MEX, ZAF"
+UMC,Upper middle income,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$ per person,2021,ratio,8545.759267107534,6828.75624590017,10314.0506733708,3,3,true,"BRA, MEX, ZAF"
+UMC,Upper middle income,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$ per person,2022,ratio,9535.196443630366,6534.24867783397,11405.7940469896,3,3,true,"BRA, MEX, ZAF"
+UMC,Upper middle income,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$ per person,2023,ratio,10806.879161912344,6034.27208964673,13830.843848864,3,3,true,"BRA, MEX, ZAF"
+UMC,Upper middle income,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$ per person,2024,ratio,10857.254213027885,6267.186814093,13988.0423745241,3,3,true,"BRA, MEX, ZAF"
+UMC,Upper middle income,SP.DYN.LE00.IN,life_expectancy_years,years,2018,weighted_mean,73.71514039841043,65.726,75.633,3,3,true,"BRA, MEX, ZAF"
+UMC,Upper middle income,SP.DYN.LE00.IN,life_expectancy_years,years,2019,weighted_mean,73.9222745858375,66.071,75.809,3,3,true,"BRA, MEX, ZAF"
+UMC,Upper middle income,SP.DYN.LE00.IN,life_expectancy_years,years,2020,weighted_mean,71.77624093971866,65.15,74.506,3,3,true,"BRA, MEX, ZAF"
+UMC,Upper middle income,SP.DYN.LE00.IN,life_expectancy_years,years,2021,weighted_mean,70.28416268184598,62.01,73.038,3,3,true,"BRA, MEX, ZAF"
+UMC,Upper middle income,SP.DYN.LE00.IN,life_expectancy_years,years,2022,weighted_mean,73.11992757705445,65.454,74.872,3,3,true,"BRA, MEX, ZAF"
+UMC,Upper middle income,SP.DYN.LE00.IN,life_expectancy_years,years,2023,weighted_mean,74.07910884144226,66.139,75.848,3,3,true,"BRA, MEX, ZAF"
+UMC,Upper middle income,SP.DYN.LE00.IN,life_expectancy_years,years,2024,weighted_mean,74.25117355522674,66.312,76.023,3,3,true,"BRA, MEX, ZAF"
+UMC,Upper middle income,SP.POP.TOTL,population,people,2018,sum,389293973.0,58613001.0,206107261.0,3,3,true,"BRA, MEX, ZAF"
+UMC,Upper middle income,SP.POP.TOTL,population,people,2019,sum,392806326.0,59587885.0,207455459.0,3,3,true,"BRA, MEX, ZAF"
+UMC,Upper middle income,SP.POP.TOTL,population,people,2020,sum,396022277.0,60562381.0,208660842.0,3,3,true,"BRA, MEX, ZAF"
+UMC,Upper middle income,SP.POP.TOTL,population,people,2021,sum,398701045.0,61502603.0,209550294.0,3,3,true,"BRA, MEX, ZAF"
+UMC,Upper middle income,SP.POP.TOTL,population,people,2022,sum,401297942.0,62378410.0,210306415.0,3,3,true,"BRA, MEX, ZAF"
+UMC,Upper middle income,SP.POP.TOTL,population,people,2023,sum,404092872.0,63212384.0,211140729.0,3,3,true,"BRA, MEX, ZAF"
+UMC,Upper middle income,SP.POP.TOTL,population,people,2024,sum,406866767.0,64007187.0,211998573.0,3,3,true,"BRA, MEX, ZAF"

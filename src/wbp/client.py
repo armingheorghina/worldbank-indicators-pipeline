@@ -161,7 +161,9 @@ class WorldBankClient:
             retry=retry_if_exception_type(TransientApiError),
             stop=stop_after_attempt(self.cfg.max_retries + 1),
             wait=wait_exponential_jitter(
-                initial=self.cfg.backoff_initial_seconds, max=self.cfg.backoff_max_seconds
+                multiplier=self.cfg.backoff_initial_seconds,
+                jitter=self.cfg.backoff_initial_seconds,
+                max=self.cfg.backoff_max_seconds,
             ),
             before_sleep=before_sleep_log(log, logging.WARNING),
             reraise=True,
