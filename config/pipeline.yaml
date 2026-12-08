@@ -1,0 +1,28 @@
+# Single source of truth for WHAT the pipeline fetches.
+# Add a country or indicator by editing these lists (or via CLI flags) - no code changes needed.
+api:
+  base_url: https://api.worldbank.org/v2
+  per_page: 1000          # WB max is large; pagination is still fully handled
+  timeout_seconds: 30
+  max_retries: 5
+  backoff_initial_seconds: 1
+  backoff_max_seconds: 30
+
+scope:
+  countries: [BRA, CAN, DEU, GBR, IND, JPN, MEX, USA, ZAF]
+  indicators:
+    - code: SP.POP.TOTL
+      short_name: population
+    - code: NY.GDP.MKTP.CD
+      short_name: gdp_usd
+    - code: NY.GDP.PCAP.CD
+      short_name: gdp_per_capita_usd
+    - code: SP.DYN.LE00.IN
+      short_name: life_expectancy_years
+  start_year: 2018
+  end_year: 2024
+
+storage:
+  raw_dir: data/raw
+  warehouse_path: data/warehouse.duckdb
+  reports_dir: reports

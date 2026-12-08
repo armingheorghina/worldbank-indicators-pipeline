@@ -1,0 +1,28 @@
+# Python / tooling
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+dist/
+
+# Local data produced by the pipeline (regenerable)
+data/*
+!data/.gitkeep
+
+# dbt artefacts
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+logs/
+
+# Secrets / local env (none are needed, but guard anyway)
+.env
+.env.*
+
+# Never commit assessment brief / correspondence
+*.pdf
+*mail*.txt
+
+.DS_Store
